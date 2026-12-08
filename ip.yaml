@@ -1,0 +1,48 @@
+name: grtc
+version: 0.1.0
+spec: '0.3'
+kind: ip
+lang: bsv
+identity:
+  slug: grtc-xirang-bsv
+  display_name: Goldfish RTC
+  summary: QEMU google,goldfish-rtc 64-bit latched timer and alarm controller.
+  category: peripheral
+  subcategories:
+  - rtc
+  ip_family: grtc
+  integration_profile:
+  - apb4-slave
+  maturity: simulated
+contract:
+  version: 1
+  ctrl:
+    shape: flat
+    aw: 8
+    dw: 32
+  irq:
+  - name: irq
+    kind: level
+params: {}
+features: {}
+test:
+  unused:
+  - alarm_low
+  - alarm_high
+  - alarm_high_wr
+  - clear_alarm
+  - clear_alarm_wr
+  - clear_interrupt
+  - clear_interrupt_wr
+emit:
+- kind: bsv
+  package: Grtc
+  module: mkGrtc
+  config_type: GrtcCfg
+  interface: GrtcIfc
+  ctrl: regs
+- kind: verilog-flat
+  bus: apb4
+deps:
+  hwcore: ^0.1
+  amba: ^0.1

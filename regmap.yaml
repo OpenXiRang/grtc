@@ -1,0 +1,60 @@
+ip: grtc
+contract: { aw: 8, dw: 32 }
+base: 0x00101000
+size: 0x100
+regs:
+  - name: time_low
+    offset: 0x00
+    desc: lower 32 bits of time, read latches high
+    fields:
+      - { name: val, width: 32, sw: r, hw: w }
+  - name: time_high
+    offset: 0x04
+    desc: latched upper 32 bits of time
+    fields:
+      - { name: val, width: 32, sw: r, hw: w }
+  - name: alarm_low
+    offset: 0x08
+    desc: alarm compare lower 32 bits
+    fields:
+      - { name: val, width: 32, sw: rw, hw: r, reset: 0 }
+  - name: alarm_high
+    offset: 0x0C
+    desc: alarm compare upper 32 bits
+    fields:
+      - { name: val, width: 32, sw: rw, hw: r, swmod: true, reset: 0 }
+  - name: irq_enabled
+    offset: 0x10
+    desc: interrupt enable
+    fields:
+      - { name: en, bits: "0:0", sw: rw, hw: r, reset: 0 }
+  - name: clear_alarm
+    offset: 0x14
+    desc: write to disarm alarm
+    fields:
+      - { name: val, width: 32, sw: w, hw: r, swmod: true, reset: 0 }
+  - name: alarm_status
+    offset: 0x18
+    desc: alarm armed status
+    fields:
+      - { name: armed, bits: "0:0", sw: r, hw: w }
+  - name: clear_interrupt
+    offset: 0x1C
+    desc: write to clear pending interrupt
+    fields:
+      - { name: val, width: 32, sw: w, hw: r, swmod: true, reset: 0 }
+  - name: arch_id
+    offset: 0xF4
+    desc: architecture identifier
+    fields:
+      - { name: val, width: 32, sw: r, hw: w, reset: 0 }
+  - name: cap
+    offset: 0xF8
+    desc: hardware capability mask
+    fields:
+      - { name: val, width: 32, sw: r, hw: w, reset: 0 }
+  - name: version
+    offset: 0xFC
+    desc: IP revision identifier
+    fields:
+      - { name: val, width: 32, sw: r, hw: w, reset: 0 }
